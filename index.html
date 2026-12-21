@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimitta Art</title>
+<meta name="claude:search" content="Bản demo cửa hàng online bán gốm mỹ thuật thủ công tên Nimitta Art. Người xem lướt tác phẩm như trong phòng trưng bày tối, lọc theo loại, mở trang từng món, thêm vào giỏ, điền thông tin đặt hàng, xem mã QR mẫu và tra cứu đơn. Nền tối có khói màu men đỏ và xanh coban, hạt nhiễu như đất nung, dây gai vẽ tay, chữ gothic lớn. Giống một gallery nghệ thuật hay trang thương mại điện tử nhỏ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100C0A;--s1:#1B1512;--s2:#251E1A;--line:#3B3029;--ink:#F1EAE2;--mut:#BDB0A4;--co:#98ADFA;--cob:#3454D1;--cobh:#2944B5;--warn:#E9B872;--ok:#A6D9AE;
+--disp:"Grenze Gotisch",Georgia,serif;--body:"Be Vietnam Pro",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(40% 32% at 12% 8%,rgba(107,33,28,.55),transparent 70%),
+  radial-gradient(38% 30% at 92% 30%,rgba(38,58,150,.42),transparent 72%),
+  radial-gradient(45% 35% at 20% 78%,rgba(38,58,150,.28),transparent 70%),
+  radial-gradient(40% 30% at 85% 95%,rgba(107,33,28,.45),transparent 70%),
+  var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:var(--co)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.demo{background:rgba(37,30,26,.85);color:var(--mut);font-size:13px;text-align:center;padding:7px 14px;line-height:1.45}
+.demo b{color:var(--ink);font-weight:600}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(16,12,10,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(59,48,41,.7)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.mark{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:rgba(16,12,10,.4);color:var(--ink);text-decoration:none;font-size:14px;cursor:pointer}
+.nav svg{width:18px;height:18px}
+.nav b{background:var(--cob);color:#fff;border-radius:10px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px;font-weight:600}
+.pop{position:absolute;right:18px;top:62px;max-width:300px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mut);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pop b{display:block;color:var(--ink);margin-bottom:4px}
+
+.vine{display:block;width:100%;overflow:visible}
+.vine .st{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.vine .tn{fill:var(--ink);opacity:.55}
+.vine .tw{fill:none;stroke:var(--co);stroke-width:1;opacity:.45}
+
+.stage{position:relative;text-align:center;padding:14px 0 30px;overflow:hidden}
+.stage .vine.a{position:absolute;left:-4%;width:108%;top:30%;z-index:0}
+.word{position:relative;z-index:1;margin:0;font-family:var(--disp);font-weight:800;line-height:.78;font-size:clamp(92px,29vw,280px);letter-spacing:-.01em;color:var(--ink);text-shadow:0 0 60px rgba(107,33,28,.6)}
+.word small{display:block;font-weight:400;font-size:.28em;line-height:1;letter-spacing:.08em;color:var(--mut);margin-top:.12em;text-shadow:none}
+.sl{position:relative;z-index:2;width:min(560px,92vw);margin:-.16em auto 0;font-size:clamp(92px,29vw,280px)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:1/1.08}
+.slide img,.fade{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 66% 62% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 66% 62% at 50% 50%,#000 45%,transparent 100%)}
+.slide a{position:absolute;inset:0}
+.cap{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;margin-top:-6px;position:relative;z-index:2}
+.cap a{color:var(--ink);text-decoration:none;font-style:italic}
+.dots{display:flex;gap:2px}
+.dots button{width:30px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--co)}
+.intro{position:relative;z-index:2;max-width:30em;margin:18px auto 0;padding:0 18px;color:var(--mut)}
+.intro p{margin:0 0 20px}
+.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;border:0;background:var(--cob);color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 0 24px rgba(52,84,209,.35)}
+.btn:hover{background:var(--cobh)}
+.btn.gh{background:rgba(16,12,10,.5);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.gh:hover{border-color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){
+ .word span{display:inline-block;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+ .word small{animation:rise 1.4s .35s cubic-bezier(.2,.7,.2,1) both}
+ .stage .vine.a .st,.stage .vine.a .tw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .2s ease-out forwards}
+ .stage .vine.a .tn{animation:fadein .8s 1.6s both}
+}
+@keyframes rise{from{opacity:0;filter:blur(10px);transform:translateY(.12em)}to{opacity:1;filter:none;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}}
+
+.sec{padding:24px 0 52px}
+.sec .vine{margin:0 0 18px}
+.sec h2{font-family:var(--disp);font-weight:800;font-size:56px;line-height:1;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:rgba(16,12,10,.5);cursor:pointer;font-size:14px;color:var(--mut)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;padding-bottom:46px}
+.grid .card:nth-child(2n){transform:translateY(46px)}
+@media(min-width:720px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;padding-bottom:70px}
+ .grid .card:nth-child(2n){transform:none}
+ .grid .card:nth-child(3n+2){transform:translateY(70px)}
+}
+@media(min-width:1060px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .grid .card:nth-child(3n+2){transform:none}
+ .grid .card:nth-child(4n+2),.grid .card:nth-child(4n+4){transform:translateY(70px)}
+}
+.card{text-decoration:none;color:var(--ink);display:block}
+.spot{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;
+ background:radial-gradient(ellipse 85% 55% at 50% 0%,rgba(241,234,226,.16),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(0,0,0,.6),transparent),var(--s1)}
+.spot img{position:absolute;inset:0;transition:transform .6s}
+.card:hover .spot img{transform:scale(1.04)}
+.lbl{padding:12px 2px 0;text-align:center}
+.lbl .n{font-size:15px;line-height:1.35;display:block}
+.lbl .k{font-size:13px;color:var(--mut);display:block;margin-top:2px;font-style:italic}
+.lbl .pr{font-size:14px;color:var(--co);display:block;margin-top:4px;font-weight:500}
+
+.about{display:grid;gap:18px;align-items:center}
+@media(min-width:880px){.about{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px}}
+.about .spot{aspect-ratio:1/1}
+.about p{color:var(--mut);margin:0 0 16px;max-width:34em}
+.blank{color:var(--mut);font-style:italic}
+
+.pv{display:grid;gap:22px;padding:12px 0 52px}
+@media(min-width:880px){.pv{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;padding-top:30px;align-items:start}}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:14px}
+.pv h1{font-family:var(--disp);font-weight:800;font-size:clamp(42px,7vw,60px);line-height:1;margin:4px 0 10px}
+.pv .pr{font-size:20px;color:var(--co);font-weight:500;margin:0 0 18px}
+.facts{margin:0 0 20px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mut)}
+.facts dd{margin:0}
+.desc{color:var(--mut);margin:0 0 22px}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:24px;background:rgba(16,12,10,.5)}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.msg{color:var(--ok);font-size:14px;min-height:22px}
+
+.page{padding:22px 0 56px;max-width:720px}
+.page h1{font-family:var(--disp);font-weight:800;font-size:52px;line-height:1;margin:0 0 16px}
+.box{background:rgba(27,21,18,.82);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-bottom:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:0}
+.ci img{width:72px;height:90px;object-fit:cover;border-radius:3px}
+.ci a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.ci .k{font-size:13px;color:var(--mut)}
+.ci .qty button{width:40px;height:40px;font-size:18px}
+.rm{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.empty{padding:26px 0;color:var(--mut);text-align:center}
+form.box{padding:18px 16px 20px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.opt{color:var(--mut);font-weight:400}
+input,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--co);outline:none}
+.err{color:#F3A18E;font-size:13px;min-height:4px;margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row span{color:var(--mut)}
+.row b{font-weight:600;text-align:right}
+.note{font-size:14px;color:var(--mut);background:var(--s2);border-radius:10px;padding:11px 13px;margin:14px 0}
+.note.w{color:var(--warn)}
+form .btn{width:100%;margin-top:16px}
+
+.code{font-family:var(--disp);font-size:60px;font-weight:800;line-height:1;color:var(--co);margin:4px 0 6px}
+.cd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 6px;font-size:14px;color:var(--mut)}
+.cd b{font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--s2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--co);width:100%;transition:width 1s linear}
+.qr{position:relative;width:min(240px,70vw);margin:18px auto 6px;background:#fff;padding:12px;border-radius:10px}
+.qr svg{width:100%;height:auto;display:block}
+.qr span{position:absolute;inset:0;display:grid;place-items:center}
+.qr span em{font-style:normal;background:#fff;color:#100C0A;font-weight:700;font-size:15px;padding:6px 12px;border:2px solid #100C0A;border-radius:6px;transform:rotate(-8deg)}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:10px 0;color:var(--mut);font-size:15px}
+.steps li::before{content:"";width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--line);margin-top:7px}
+.steps li.on{color:var(--ink);font-weight:600}
+.steps li.on::before{background:var(--co);border-color:var(--co)}
+
+footer{padding:10px 0 44px;color:var(--mut);font-size:14px;text-align:center}
+footer .vine{margin-bottom:14px}
+footer .mark{font-size:56px;display:inline-block;margin-bottom:6px}
+footer p{margin:6px auto;max-width:40em}
+footer a{color:var(--ink)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Bản chạy thử</b>, chưa bán thật. Đơn đặt được lưu lại nhưng không thu tiền. Ảnh tạm cắt từ Instagram.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="Nimitta Art, về trang chủ">Nimitta</a>
+    <nav class="nav" aria-label="Chính">
+      <button type="button" id="ctBtn" aria-expanded="false" aria-controls="ctPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Liên hệ</button>
+      <a href="#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Giỏ<b id="cartN">0</b></a>
+    </nav>
+  </div>
+  <div class="pop" id="ctPop" hidden><b>Nhắn tin cho Nimitta Art</b>Ở bản thật, nút này sẽ mở Instagram, Facebook hoặc Zalo của shop. Bạn cho mình biết muốn gắn kênh nào.</div>
+</header>
+
+<main id="app">
+<section id="v-home">
+  <div class="stage">
+    <svg class="vine a" data-vine="hero" aria-hidden="true"></svg>
+    <h1 class="word" aria-label="Nimitta Art"><span>Nimitta</span><small>Art</small></h1>
+    <div class="sl">
+      <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Tác phẩm nổi bật" tabindex="0"></div>
+    </div>
+    <div class="cap"><a id="capName" href="#home"></a><div class="dots" id="dots"></div></div>
+    <div class="intro">
+      <p>Gốm mỹ thuật làm thủ công. Mỗi món là một tác phẩm riêng, bạn bấm vào để xem kỹ và đặt mua.</p>
+      <div class="act"><a class="btn" href="#tac-pham">Xem tác phẩm</a><a class="btn gh" href="#track">Tra cứu đơn hàng</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="sec" id="tac-pham" aria-labelledby="h-tp">
+      <svg class="vine" data-vine="1" aria-hidden="true"></svg>
+      <h2 id="h-tp">Tác phẩm</h2>
+      <p class="lead" id="cnt"></p>
+      <div class="cats" id="cats" role="group" aria-label="Lọc theo loại"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <section class="sec" aria-labelledby="h-ab">
+      <svg class="vine" data-vine="2" aria-hidden="true"></svg>
+      <div class="about">
+        <div class="spot"><img class="fade" src="img/tuong-chien-binh.jpg" alt="Tượng gốm chiến binh cầm khiên" loading="lazy"></div>
+        <div>
+          <h2 id="h-ab">Về Nimitta</h2>
+          <p class="blank">Phần giới thiệu để trống. Bạn gửi vài dòng về người làm, xưởng và cách làm gốm, mình đặt vào đây cùng một tấm ảnh xưởng.</p>
+          <div class="act" style="justify-content:flex-start"><a class="btn gh" href="#tac-pham">Xem tác phẩm</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="v-product" class="wrap" hidden>
+  <a class="back" href="#tac-pham">Quay lại danh sách</a>
+  <div class="pv">
+    <div class="spot"><img id="pv-img" class="fade" alt=""></div>
+    <div>
+      <h1 id="pv-name"></h1>
+      <p class="pr" id="pv-pr">Liên hệ báo giá</p>
+      <dl class="facts">
+        <div><dt>Loại</dt><dd id="pv-cat"></dd></div>
+        <div><dt>Kích thước</dt><dd class="blank">Shop sẽ điền</dd></div>
+        <div><dt>Chất liệu, men</dt><dd class="blank">Shop sẽ điền</dd></div>
+        <div><dt>Số lượng có</dt><dd class="blank">Shop sẽ điền</dd></div>
+      </dl>
+      <p class="desc">Phần mô tả tác phẩm để trống. Shop viết vài dòng về ý tưởng, cách làm và cách dùng, mình sẽ đưa vào đây.</p>
+      <div class="qrow">
+        <div class="qty"><button type="button" id="qm" aria-label="Giảm số lượng">−</button><span id="qv" aria-live="polite">1</span><button type="button" id="qp" aria-label="Tăng số lượng">+</button></div>
+        <button class="btn gh" type="button" id="pv-add">Thêm vào giỏ</button>
+        <button class="btn" type="button" id="pv-now">Đặt mua</button>
+      </div>
+      <div class="msg" id="pv-msg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-cart" class="wrap" hidden>
+  <div class="page">
+    <h1>Giỏ hàng</h1>
+    <div class="box"><div id="cartList"></div></div>
+    <form class="box" id="cf" novalidate hidden>
+      <label for="k-name">Họ và tên</label><input id="k-name" autocomplete="name" maxlength="80" placeholder="Nguyễn Văn A"><div class="err" id="ke-name"></div>
+      <label for="k-phone">Số điện thoại</label><input id="k-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678"><div class="err" id="ke-phone"></div>
+      <label for="k-addr">Địa chỉ nhận hàng</label><textarea id="k-addr" autocomplete="street-address" maxlength="250" placeholder="Số nhà, đường, phường hoặc xã, tỉnh hoặc thành phố"></textarea><div class="err" id="ke-addr"></div>
+      <label for="k-note">Ghi chú cho shop <span class="opt">(không bắt buộc)</span></label><textarea id="k-note" maxlength="300" rows="2" placeholder="Ví dụ: gọi trước khi giao"></textarea>
+      <div class="row" style="margin-top:14px"><span>Số món</span><b id="k-n"></b></div>
+      <div class="row"><span>Tổng tiền</span><b>Shop báo giá sau khi nhận đơn</b></div>
+      <div class="note w">Đây là bản chạy thử: đơn được lưu vào hệ thống của shop, nhưng chưa thu tiền và chưa giao hàng.</div>
+      <div class="err" id="ke-send" role="alert"></div>
+      <button class="btn" type="submit">Đặt hàng</button>
+    </form>
+  </div>
+</section>
+
+<section id="v-pay" class="wrap" hidden>
+  <div class="page">
+    <h1>Đã tạo đơn</h1>
+    <div class="box" style="padding:16px">
+      <div style="color:var(--mut);font-size:14px">Mã đơn hàng của bạn</div>
+      <div class="code" id="p-code"></div>
+      <div class="cd"><span>Mã QR mở trong</span><b id="cd">05:00</b></div>
+      <div class="bar"><i id="cdBar"></i></div>
+      <div class="qr" role="img" aria-label="Mã QR mẫu, không dùng để chuyển khoản"><svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><span><em>QR mẫu</em></span></div>
+      <div class="note w">Mã QR này là hình minh hoạ, không quét để chuyển khoản được. Ở bản thật, đây sẽ là QR ngân hàng của shop kèm số tiền và mã đơn.</div>
+      <div class="row"><span>Người nhận</span><b id="p-who"></b></div>
+      <div class="row"><span>Số món</span><b id="p-n"></b></div>
+      <div class="row"><span>Tổng tiền</span><b>Shop báo giá</b></div>
+      <button class="btn" type="button" id="paidBtn" style="width:100%;margin-top:16px">Tôi đã chuyển khoản</button>
+    </div>
+  </div>
+</section>
+
+<section id="v-thanks" class="wrap" hidden>
+  <div class="page">
+    <h1>Cảm ơn bạn</h1>
+    <p style="color:var(--mut)">Đơn <b id="t-code" style="color:var(--co)"></b> đang chờ Nimitta Art xác nhận. Bạn giữ mã này để tra cứu đơn sau.</p>
+    <div class="act" style="justify-content:flex-start"><button class="btn" type="button" id="trkThis">Theo dõi đơn này</button><a class="btn gh" href="#home">Về trang chủ</a></div>
+  </div>
+</section>
+
+<section id="v-track" class="wrap" hidden>
+  <div class="page">
+    <h1>Tra cứu đơn hàng</h1>
+    <form class="box" id="tf" novalidate>
+      <label for="tk-code">Mã đơn hàng</label><input id="tk-code" autocomplete="off" autocapitalize="characters" placeholder="N123456">
+      <label for="tk-phone">Số điện thoại đặt hàng</label><input id="tk-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">
+      <div class="err" id="tk-err" role="alert"></div>
+      <button class="btn" type="submit">Tra cứu</button>
+    </form>
+    <div id="tk-res"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="vine" data-vine="3" aria-hidden="true"></svg>
+    <a class="mark" href="#home">Nimitta</a>
+    <p>© 2026 Nimitta Art. <a href="#track">Tra cứu đơn hàng</a></p>
+    <p>Bản chạy thử. Ảnh sản phẩm tạm cắt từ ảnh chụp màn hình Instagram của shop. Giá, kích thước và mô tả chưa có.</p>
+  </div>
+</footer>
+
+<script>
+{
+const SB="https://xiaztwxxzrcnyddxxyqm.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpYXp0d3h4enJjbnlkZHh4eXFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTk3ODksImV4cCI6MjExMzQzNTc4OX0.cx1SUDyO863QRegwK4-S68LSPSAA5Me3nrxgjExIkQ0";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+async function api(path,body){const r=await fetch(SB+path,body?{method:"POST",headers:H,body:JSON.stringify(body)}:{headers:H});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||"Lỗi kết nối, bạn thử lại.");return j}
+let CATS=[],P=[];
+let HERO=[];const HERO_PICK=["binh-khac","tim-gai","binh-den-bac","binh-gai-xam"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=id=>(byId(id)||{}).img||"";
+const price=p=>p.price?p.price.toLocaleString("vi-VN")+" đ":"Liên hệ";
+const byId=id=>P.find(p=>p.id===id);
+const store={get(k,d){try{const v=localStorage.getItem("nim-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("nim-"+k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get("cart",[]);
+let cat=-1,cur=null,qty=1,timer=null,lastOrder=null;
+
+/* hand-drawn thorn vines */
+function vine(svg,key){
+ const hero=key==="hero";let s=(hero?7:key)*7919+13;const r=()=>((s=(s*9301+49297)%233280)/233280);
+ const W=1200,H=hero?260:90,A=H*.28,mid=H/2,ph=r()*6,fr=1+r()*.8;
+ const y=x=>mid+A*Math.sin(x/W*Math.PI*2*fr+ph)+A*.35*Math.sin(x/W*Math.PI*7+ph*2);
+ let d=`M-20 ${y(-20).toFixed(1)}`;for(let x=0;x<=W+20;x+=8)d+=`L${x} ${y(x).toFixed(1)}`;
+ let t="";const n=hero?26:16;
+ for(let i=0;i<n;i++){const x=(i+.5+r()*.4)*W/n,y0=y(x),dy=(y(x+2)-y(x-2))/4,len=Math.hypot(1,dy),tx=1/len,ty=dy/len,side=i%2?1:-1,nx=-ty*side,ny=tx*side,L=9+r()*12,b=3+r()*2.5,lean=.45;
+  const px=x+nx*L-tx*L*lean,py=y0+ny*L-ty*L*lean;
+  t+=`M${(x-tx*b).toFixed(1)} ${(y0-ty*b).toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}L${(x+tx*b).toFixed(1)} ${(y0+ty*b).toFixed(1)}Z`}
+ let tw=`M${W*.1} ${y(W*.1).toFixed(1)}`;for(let x=W*.1;x<=W*.9;x+=10)tw+=`L${x.toFixed(0)} ${(y(x)+Math.sin(x/37+ph)*10).toFixed(1)}`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+ svg.style.height=hero?"clamp(140px,26vw,260px)":"clamp(48px,7vw,90px)";
+ svg.innerHTML=`<path class="tw" pathLength="1" d="${tw}"/><path class="st" pathLength="1" d="${d}"/><path class="tn" d="${t}"/>`;
+}
+document.querySelectorAll("[data-vine]").forEach(v=>vine(v,v.dataset.vine==="hero"?"hero":+v.dataset.vine));
+
+/* contact popover */
+$("ctBtn").addEventListener("click",e=>{const p=$("ctPop"),o=p.hidden;p.hidden=!o;e.currentTarget.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!e.target.closest("#ctPop,#ctBtn")){$("ctPop").hidden=true;$("ctBtn").setAttribute("aria-expanded","false")}});
+
+/* hero slides: auto 3s, stops on touch */
+const sl=$("slides");let hi=0,auto=false,ai=null;
+function initHero(){
+
+sl.innerHTML=HERO.map((id,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${HERO.length}"><img src="${img(id)}" alt="${esc(byId(id).n)}"${i?' loading="lazy"':''}><a href="#p-${id}" aria-label="Xem ${esc(byId(id).n)}"></a></div>`).join("");
+$("dots").innerHTML=HERO.map((_,i)=>`<button type="button" aria-label="Ảnh ${i+1}"></button>`).join("");
+hi=0;auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function showCap(i){hi=i;const p=byId(HERO[i]);$("capName").textContent=p.n;$("capName").href="#p-"+p.id;[...$("dots").children].forEach((b,j)=>b.setAttribute("aria-current",j===i))}
+function goSlide(i){i=(i+HERO.length)%HERO.length;sl.scrollTo({left:i*sl.clientWidth,behavior:"smooth"});showCap(i)}
+sl.addEventListener("scroll",()=>{const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));if(i!==hi)showCap(i)},{passive:true});
+function stopAuto(){auto=false;clearInterval(ai)}
+["pointerdown","touchstart","wheel"].forEach(t=>sl.addEventListener(t,stopAuto,{passive:true}));
+[...$("dots").children].forEach((b,i)=>b.addEventListener("click",()=>{stopAuto();goSlide(i)}));
+sl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stopAuto();goSlide(hi+1)}if(e.key==="ArrowLeft"){stopAuto();goSlide(hi-1)}});
+showCap(0);
+if(auto)ai=setInterval(()=>{if(!document.hidden&&!$("v-home").hidden)goSlide(hi+1)},3000);
+}
+
+/* catalog */
+function renderCats(){$("cats").innerHTML=[["Tất cả",-1],...CATS.map((c,i)=>[c,i])].map(([t,i])=>`<button type="button" data-c="${i}" aria-pressed="${i===cat}">${esc(t)}</button>`).join("")}
+function renderGrid(){
+ const list=P.filter(p=>cat<0||p.c===cat);
+ $("cnt").textContent=list.length+" tác phẩm"+(cat<0?"":" trong nhóm "+CATS[cat].toLowerCase());
+ $("grid").innerHTML=list.map((p,i)=>`<a class="card" href="#p-${p.id}"><div class="spot"><img class="fade" src="${img(p.id)}" alt="${esc(p.n)}"${i>3?' loading="lazy"':''}></div><div class="lbl"><span class="n">${esc(p.n)}</span><span class="k">${esc(CATS[p.c])}</span><span class="pr">${esc(price(p))}</span></div></a>`).join("");
+}
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=+b.dataset.c;renderCats();renderGrid()});
+
+/* cart */
+function saveCart(){store.set("cart",cart);$("cartN").textContent=cart.reduce((a,x)=>a+x.q,0)}
+function addCart(id,q){const x=cart.find(c=>c.id===id);if(x)x.q=Math.min(20,x.q+q);else cart.push({id,q});saveCart()}
+function renderCart(){
+ const n=cart.reduce((a,x)=>a+x.q,0);
+ $("cartList").innerHTML=cart.length?cart.map((x,i)=>{const p=byId(x.id);return `<div class="ci"><a href="#p-${p.id}"><img src="${img(p.id)}" alt=""></a><div><a href="#p-${p.id}">${esc(p.n)}</a><div class="k">${esc(p.price?price(p):"Liên hệ báo giá")}</div><button type="button" class="rm" data-rm="${i}">Bỏ khỏi giỏ</button></div><div class="qty"><button type="button" data-d="${i}" data-v="-1" aria-label="Giảm số lượng ${esc(p.n)}">−</button><span>${x.q}</span><button type="button" data-d="${i}" data-v="1" aria-label="Tăng số lượng ${esc(p.n)}">+</button></div></div>`}).join(""):`<div class="empty">Giỏ đang trống.<br><a href="#tac-pham">Xem tác phẩm</a></div>`;
+ $("cf").hidden=!cart.length;$("k-n").textContent=n;
+}
+$("cartList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.rm!=null){cart.splice(+b.dataset.rm,1)}
+ else{const x=cart[+b.dataset.d];x.q=Math.max(1,Math.min(20,x.q+ +b.dataset.v))}
+ saveCart();renderCart()});
+
+/* product */
+function showProduct(p){cur=p;qty=1;$("qv").textContent=1;$("pv-msg").textContent="";$("pv-img").src=img(p.id);$("pv-img").alt=p.n;$("pv-name").textContent=p.n;$("pv-cat").textContent=CATS[p.c];$("pv-pr").textContent=p.price?price(p):"Liên hệ báo giá";document.title=p.n+" | Nimitta Art"}
+$("qm").addEventListener("click",()=>{qty=Math.max(1,qty-1);$("qv").textContent=qty});
+$("qp").addEventListener("click",()=>{qty=Math.min(20,qty+1);$("qv").textContent=qty});
+$("pv-add").addEventListener("click",()=>{addCart(cur.id,qty);$("pv-msg").textContent="Đã thêm "+qty+" món vào giỏ."});
+$("pv-now").addEventListener("click",()=>{addCart(cur.id,qty);location.hash="cart"});
+
+/* checkout */
+const normPhone=s=>{let d=String(s).replace(/[\s.()\-]/g,"");if(/^\+84/.test(d))d="0"+d.slice(3);else if(/^0084/.test(d))d="0"+d.slice(4);else if(/^84\d{9}$/.test(d))d="0"+d.slice(2);return d};
+const okPhone=d=>/^0\d{9}$/.test(d);
+$("cf").addEventListener("submit",e=>{e.preventDefault();
+ const name=$("k-name").value.trim(),ph=normPhone($("k-phone").value),addr=$("k-addr").value.trim();let ok=true;
+ $("ke-name").textContent=name?"":"Bạn nhập họ tên người nhận.";if(!name)ok=false;
+ $("ke-phone").textContent=okPhone(ph)?"":"Số điện thoại cần đúng 10 số, bắt đầu bằng 0.";if(!okPhone(ph))ok=false;
+ $("ke-addr").textContent=addr.length>=8?"":"Bạn nhập địa chỉ nhận hàng đầy đủ hơn.";if(addr.length<8)ok=false;
+ if(!ok){const f=document.querySelector("#cf .err:not(:empty)");f&&f.previousElementSibling.focus();return}
+ const btn=$("cf").querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Đang gửi đơn...";$("ke-send").textContent="";
+ const items=cart.map(x=>({id:x.id,q:x.q}));
+ api("/rest/v1/rpc/place_order",{p_name:name,p_phone:ph,p_address:addr,p_note:$("k-note").value,p_items:items}).then(code=>{
+  const o={code,phone:ph,name,n:cart.reduce((a,x)=>a+x.q,0),at:Date.now()};
+  cart=[];saveCart();$("cf").reset();lastOrder=o;store.set("last",o);location.hash="pay";
+ }).catch(err=>{$("ke-send").textContent=err.message}).finally(()=>{btn.disabled=false;btn.textContent="Đặt hàng"});
+});
+function drawQR(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;let d="";
+ const fin=(x,y)=>{d+=`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`};
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++){const inF=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!inF&&r()<.48)d+=`M${x} ${y}h1v1h-1z`}
+ fin(0,0);fin(22,0);fin(0,22);$("qrSvg").innerHTML=`<path fill="#100C0A" fill-rule="evenodd" d="${d}"/>`}
+function startPay(){const o=lastOrder||store.get("last",null);if(!o){location.hash="home";return}
+ lastOrder=o;$("p-code").textContent=o.code;$("p-who").textContent=o.name;$("p-n").textContent=o.n;drawQR(o.code);
+ clearInterval(timer);const end=Math.min(o.at+300000,Date.now()+300000);
+ const tick=()=>{const left=Math.max(0,end-Date.now()),s=Math.ceil(left/1000);$("cd").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");$("cdBar").style.width=(left/3000)+"%";if(!left){clearInterval(timer);location.hash="thanks"}};
+ tick();timer=setInterval(tick,1000)}
+$("paidBtn").addEventListener("click",()=>{location.hash="thanks"});
+$("trkThis").addEventListener("click",()=>{const o=lastOrder||store.get("last",null);location.hash="track";if(o){$("tk-code").value=o.code;$("tk-phone").value=o.phone;$("tf").requestSubmit()}});
+
+/* tracking */
+$("tf").addEventListener("submit",e=>{e.preventDefault();
+ const code=$("tk-code").value.trim().toUpperCase().replace(/^0/,"N"),ph=normPhone($("tk-phone").value);
+ $("tk-res").innerHTML="";
+ if(!/^N\d{6}$/.test(code)){$("tk-err").textContent="Mã đơn gồm chữ N và 6 số, ví dụ N123456.";$("tk-code").focus();return}
+ if(!okPhone(ph)){$("tk-err").textContent="Số điện thoại cần đúng 10 số, bắt đầu bằng 0.";$("tk-phone").focus();return}
+ const btn=$("tf").querySelector("button");btn.disabled=true;$("tk-err").textContent="";
+ api("/rest/v1/rpc/track_order",{p_code:code,p_phone:ph}).then(rows=>{
+ const o=rows&&rows[0];
+ if(!o){$("tk-err").textContent="Không thấy đơn khớp mã và số điện thoại này. Bạn kiểm tra lại mã đơn (bắt đầu bằng chữ N) và số điện thoại đã dùng khi đặt.";return}
+ const st=["Chờ shop xác nhận chuyển khoản","Đã xác nhận, đang chuẩn bị","Đang giao","Đã giao"],SI={"cho":0,"xac-nhan":1,"dang-giao":2,"da-giao":3};
+ if(o.status==="huy"){$("tk-res").innerHTML=`<div class="box" style="padding:16px"><div class="row"><span>Mã đơn</span><b>${esc(o.code)}</b></div><div class="note w">Đơn này đã huỷ.</div></div>`;return}
+ const k=SI[o.status]??0;
+$("tk-res").innerHTML=`<div class="box" style="padding:16px"><div class="row"><span>Mã đơn</span><b>${esc(o.code)}</b></div><div class="row"><span>Người nhận</span><b>${esc(o.name)}</b></div><div class="row"><span>Sản phẩm</span><b>${(o.items||[]).map(x=>esc(x.name)+" × "+(+x.q)).join("<br>")}</b></div><ol class="steps">${st.map((s,i)=>`<li class="${i<=k?"on":""}">${s}</li>`).join("")}</ol></div>`;
+ }).catch(err=>{$("tk-err").textContent=err.message}).finally(()=>{btn.disabled=false});
+});
+
+/* routing */
+const VIEWS=["home","product","cart","pay","thanks","track"];
+function route(){
+ let h=location.hash.slice(1)||"home",v=h;
+ if(h==="tac-pham")v="home";
+ if(h.startsWith("p-")){const p=byId(h.slice(2));if(p){v="product";showProduct(p)}else v="home"}
+ if(!VIEWS.includes(v))v="home";
+ if(v!=="pay")clearInterval(timer);
+ VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+ if(v!=="product")document.title="Nimitta Art";
+ if(v==="cart")renderCart();
+ if(v==="pay")startPay();
+ if(v==="thanks"){const o=lastOrder||store.get("last",null);$("t-code").textContent=o?o.code:""}
+ if(h==="tac-pham")$("tac-pham").scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+async function boot(){
+ $("grid").innerHTML='<p class="lead">Đang tải tác phẩm...</p>';
+ try{const rows=await api("/rest/v1/products?select=id,name,category,image,price&order=sort.asc");
+  rows.forEach(r=>{if(!CATS.includes(r.category))CATS.push(r.category)});
+  P=rows.map(r=>({id:r.id,n:r.name,c:CATS.indexOf(r.category),img:r.image,price:r.price}));
+ }catch(e){$("grid").innerHTML='<p class="lead">Chưa tải được danh sách tác phẩm. Bạn kiểm tra mạng rồi tải lại trang.</p>';}
+ HERO=HERO_PICK.filter(byId);if(HERO.length<2)HERO=P.slice(0,4).map(p=>p.id);
+ cart=cart.filter(x=>byId(x.id));saveCart();
+ if(P.length){initHero();renderCats();renderGrid()}
+ route();
+}
+boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
